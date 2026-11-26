@@ -63,4 +63,24 @@ public_users.get('/review/:isbn',function (req, res) {
   return res.status(300).json({message: "Yet to be implemented"});
 });
 
+// 10. Feladat: Add hozzá a könyvek listájának lekérésére szolgáló kódot, amely elérhető a boltban 
+//     (az 1. feladatban elkészítve) Promise callback-ek vagy async-await használatával Axios-szal.
+// Kérlek, győződj meg róla, hogy a general.js fájl tartalmazza a boltban elérhető könyvek listájának 
+//            lekérésére szolgáló kódot Promise callback-ek vagy async-await használatával Axios-szal.
+
+// 11. Feladat: Add hozzá a könyv részleteinek lekérésére szolgáló kódot ISBN alapján 
+// (a 2. feladatban elkészítve) Promise callback-ek vagy async-await használatával Axios-szal.
+// Kérlek, győződj meg róla, hogy a general.js fájl tartalmazza a könyv részleteinek lekérésére 
+//    szolgáló kódot ISBN alapján Promise callback-ek vagy async-await használatával Axios-szal.
+
+// 12. Feladat: Add hozzá a könyv részleteinek lekérésére szolgáló kódot szerző alapján 
+// (a 3. feladatban elkészítve) Promise callback-ek vagy async-await használatával Axios-szal.
+// Kérlek, győződj meg róla, hogy a general.js fájl tartalmazza a könyv részleteinek lekérésére 
+//  szolgáló kódot szerző alapján Promise callback-ek vagy async-await használatával Axios-szal.
+
+// 13. Feladat: Add hozzá a könyv részleteinek lekérésére szolgáló kódot cím alapján 
+// (a 4. feladatban elkészítve) Promise callback-ek vagy async-await használatával Axios-szal.
+// Kérlek, győződj meg róla, hogy a general.js fájl tartalmazza a könyv részleteinek lekérésére 
+//     szolgáló kódot cím alapján Promise callback-ek vagy async-await használatával Axios-szal. 
+
 module.exports.general = public_users;
