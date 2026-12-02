@@ -5,7 +5,7 @@ let users = require('./auth_users.js').users;
 
 const public_users = express.Router();
 
-// 6. FELADAT: Új felhasználó regisztrálása
+// TASK 6: Registering a new user
 public_users.post('/register', (req, res) => {
     const { username, password } = req.body;
 
@@ -35,13 +35,13 @@ public_users.post('/register', (req, res) => {
 });
 
 
-// 1. FELADAT: Összes könyv lekérése
+// TASK 1: Retrieve all books
 public_users.get('/', (req, res) => {
     return res.status(200).json(books);
 });
 
 
-// 2. FELADAT: Könyv lekérése ISBN alapján
+// TASK 2: Retrieve a book by ISBN
 public_users.get('/isbn/:isbn', (req, res) => {
     const isbn = req.params.isbn;
 
@@ -55,7 +55,7 @@ public_users.get('/isbn/:isbn', (req, res) => {
 });
 
 
-// 3. FELADAT: Könyvek lekérése szerző alapján
+// TASK 3: Retrieve books by author
 public_users.get('/author/:author', (req, res) => {
     const author = req.params.author.toLowerCase();
 
@@ -75,7 +75,7 @@ public_users.get('/author/:author', (req, res) => {
 });
 
 
-// 4. FELADAT: Könyvek lekérése cím alapján
+// TASK 4: Retrieving books by title
 public_users.get('/title/:title', (req, res) => {
     const title = req.params.title.toLowerCase();
 
@@ -95,7 +95,7 @@ public_users.get('/title/:title', (req, res) => {
 });
 
 
-// 5. FELADAT: Könyvértékelések lekérése
+// TASK 5: Retrieving book ratings
 public_users.get('/review/:isbn', (req, res) => {
     const isbn = req.params.isbn;
 
@@ -109,7 +109,66 @@ public_users.get('/review/:isbn', (req, res) => {
 });
 
 
-// 10-13. FELADAT: Axios alapú lekérdezések
-// Ezeket a segédfüggvényeket a következő lépésben egészítjük ki.
 
+const axios = require('axios');
+
+const API_BASE_URL = 'http://localhost:5000';
+
+// TASK 10: Get all books using Promise
+function getAllBooks() {
+    return axios.get(`${API_BASE_URL}/`)
+        .then(response => {
+            return response.data;
+        })
+        .catch(error => {
+            console.error('Task 10 error:', error.message);
+            throw error;
+        });
+}
+
+// TASK 11: Get book by ISBN using async/await
+async function getBookByISBN(isbn) {
+    try {
+        const response = await axios.get(
+            `${API_BASE_URL}/isbn/${encodeURIComponent(isbn)}`
+        );
+        return response.data;
+    } catch (error) {
+        console.error('Task 11 error:', error.message);
+        throw error;
+    }
+}
+
+// TASK 12: Get books by Author using Promise
+function getBooksByAuthor(author) {
+    return axios.get(
+        `${API_BASE_URL}/author/${encodeURIComponent(author)}`
+    )
+        .then(response => {
+            return response.data;
+        })
+        .catch(error => {
+            console.error('Task 12 error:', error.message);
+            throw error;
+        });
+}
+
+// TASK 13: Get books by Title using async/await
+async function getBooksByTitle(title) {
+    try {
+        const response = await axios.get(
+            `${API_BASE_URL}/title/${encodeURIComponent(title)}`
+        );
+        return response.data;
+    } catch (error) {
+        console.error('Task 13 error:', error.message);
+        throw error;
+    }
+}
+
+// Export Express router and Axios functions
 module.exports.general = public_users;
+module.exports.getAllBooks = getAllBooks;
+module.exports.getBookByISBN = getBookByISBN;
+module.exports.getBooksByAuthor = getBooksByAuthor;
+module.exports.getBooksByTitle = getBooksByTitle;
