@@ -1,86 +1,115 @@
 const express = require('express');
-let books = require("./booksdb.js");
-let isValid = require("./auth_users.js").isValid;
-let users = require("./auth_users.js").users;
+let books = require('./booksdb.js');
+let isValid = require('./auth_users.js').isValid;
+let users = require('./auth_users.js').users;
+
 const public_users = express.Router();
 
+// 6. FELADAT: Új felhasználó regisztrálása
+public_users.post('/register', (req, res) => {
+    const { username, password } = req.body;
 
-public_users.post("/register", (req,res) => {
-    // 6. feladat: Fejezze be a kódot egy új felhasználó regisztrálásához...
-    // Javaslat: A kódnak a kérés törzsében megadott 'username' és 'password' adatokat 
-    //           kell figyelembe vennie a regisztrációhoz. 
-    // Ha a felhasználónév már létezik, azt jeleznie kell, és más hibákat is meg kell mutatnia, 
-    //                     például amikor a felhasználónév és a jelszó nincsenek megadva.
-  //Write your code here
-  return res.status(300).json({message: "Yet to be implemented"});
+    if (!username || !password ||
+        typeof username !== 'string' ||
+        typeof password !== 'string' ||
+        !username.trim() || !password.trim()) {
+        return res.status(400).json({
+            message: 'Username and password are required'
+        });
+    }
+
+    if (isValid(username)) {
+        return res.status(409).json({
+            message: 'User already exists'
+        });
+    }
+
+    users.push({
+        username: username.trim(),
+        password: password
+    });
+
+    return res.status(201).json({
+        message: 'User successfully registered'
+    });
 });
 
-// Get the book list available in the shop
-public_users.get('/',function (req, res) {
-    // 1. feladat: Fejezze be a kódot a boltban elérhető könyvek listájának lekéréséhez, 
-    // a: public_users.get('/',function (req, res) { alatt.
-    // Javaslat: Használja a JSON.stringify metódust a kimenet szép megjelenítéséhez.
-  //Write your code here
-  return res.status(300).json({message: "Yet to be implemented"});
+
+// 1. FELADAT: Összes könyv lekérése
+public_users.get('/', (req, res) => {
+    return res.status(200).json(books);
 });
 
-// Get book details based on ISBN
-public_users.get('/isbn/:isbn',function (req, res) {
-    // 2. feladat: Fejezze be a kódot a könyv részleteinek lekéréséhez ISBN alapján, 
-    // a: public_users.get('/isbn/:isbn',function (req, res) { alatt.
-    // Javaslat: Az ISBN-t a kérés paramétereiből kell lekérni.
-  //Write your code here
-  return res.status(300).json({message: "Yet to be implemented"});
- });
-  
-// Get book details based on author
-public_users.get('/author/:author',function (req, res) {
-    // 3. feladat: Fejezze be a kódot a könyv részleteinek lekéréséhez a szerző alapján,
-    // a: public_users.get('/author/:author',function (req, res) { alatt.
-    // Javaslatok: 1. Szerezze meg az összes kulcsot a 'books' objektumhoz. 
-    //             2. Iteráljon a 'books' tömbön, és ellenőrizze, 
-    //                hogy a szerző megegyezik-e a kérés paramétereiben megadottal.
-  //Write your code here
-  return res.status(300).json({message: "Yet to be implemented"});
+
+// 2. FELADAT: Könyv lekérése ISBN alapján
+public_users.get('/isbn/:isbn', (req, res) => {
+    const isbn = req.params.isbn;
+
+    if (!books[isbn]) {
+        return res.status(404).json({
+            message: 'Book not found'
+        });
+    }
+
+    return res.status(200).json(books[isbn]);
 });
 
-// Get all books based on title
-public_users.get('/title/:title',function (req, res) {
-    // 4. feladat: Fejezze be a kódot a könyv részleteinek lekéréséhez a cím alapján,
-    // a: public_users.get('/title/:title',function (req, res) { alatt.
-    // Javaslat: Ez hasonló lesz a 3. gyakorlatra
-  //Write your code here
-  return res.status(300).json({message: "Yet to be implemented"});
+
+// 3. FELADAT: Könyvek lekérése szerző alapján
+public_users.get('/author/:author', (req, res) => {
+    const author = req.params.author.toLowerCase();
+
+    const result = Object.keys(books)
+        .filter(key =>
+            books[key].author.toLowerCase() === author
+        )
+        .map(key => books[key]);
+
+    if (result.length === 0) {
+        return res.status(404).json({
+            message: 'No books found for this author'
+        });
+    }
+
+    return res.status(200).json(result);
 });
 
-//  Get book review
-public_users.get('/review/:isbn',function (req, res) {
-    // 5. feladat: Fejezze be a kódot a könyvértékelések lekéréséhez,
-    // a: public_users.get('/review/:isbn',function (req, res) { alatt.
-    // Javaslat: A könyvértékeléseket az ISBN alapján kell lekérni, 
-    //           amely a kérés paramétereiben található.
-  //Write your code here
-  return res.status(300).json({message: "Yet to be implemented"});
+
+// 4. FELADAT: Könyvek lekérése cím alapján
+public_users.get('/title/:title', (req, res) => {
+    const title = req.params.title.toLowerCase();
+
+    const result = Object.keys(books)
+        .filter(key =>
+            books[key].title.toLowerCase() === title
+        )
+        .map(key => books[key]);
+
+    if (result.length === 0) {
+        return res.status(404).json({
+            message: 'No books found with this title'
+        });
+    }
+
+    return res.status(200).json(result);
 });
 
-// 10. Feladat: Add hozzá a könyvek listájának lekérésére szolgáló kódot, amely elérhető a boltban 
-//     (az 1. feladatban elkészítve) Promise callback-ek vagy async-await használatával Axios-szal.
-// Kérlek, győződj meg róla, hogy a general.js fájl tartalmazza a boltban elérhető könyvek listájának 
-//            lekérésére szolgáló kódot Promise callback-ek vagy async-await használatával Axios-szal.
 
-// 11. Feladat: Add hozzá a könyv részleteinek lekérésére szolgáló kódot ISBN alapján 
-// (a 2. feladatban elkészítve) Promise callback-ek vagy async-await használatával Axios-szal.
-// Kérlek, győződj meg róla, hogy a general.js fájl tartalmazza a könyv részleteinek lekérésére 
-//    szolgáló kódot ISBN alapján Promise callback-ek vagy async-await használatával Axios-szal.
+// 5. FELADAT: Könyvértékelések lekérése
+public_users.get('/review/:isbn', (req, res) => {
+    const isbn = req.params.isbn;
 
-// 12. Feladat: Add hozzá a könyv részleteinek lekérésére szolgáló kódot szerző alapján 
-// (a 3. feladatban elkészítve) Promise callback-ek vagy async-await használatával Axios-szal.
-// Kérlek, győződj meg róla, hogy a general.js fájl tartalmazza a könyv részleteinek lekérésére 
-//  szolgáló kódot szerző alapján Promise callback-ek vagy async-await használatával Axios-szal.
+    if (!books[isbn]) {
+        return res.status(404).json({
+            message: 'Book not found'
+        });
+    }
 
-// 13. Feladat: Add hozzá a könyv részleteinek lekérésére szolgáló kódot cím alapján 
-// (a 4. feladatban elkészítve) Promise callback-ek vagy async-await használatával Axios-szal.
-// Kérlek, győződj meg róla, hogy a general.js fájl tartalmazza a könyv részleteinek lekérésére 
-//     szolgáló kódot cím alapján Promise callback-ek vagy async-await használatával Axios-szal. 
+    return res.status(200).json(books[isbn].reviews);
+});
+
+
+// 10-13. FELADAT: Axios alapú lekérdezések
+// Ezeket a segédfüggvényeket a következő lépésben egészítjük ki.
 
 module.exports.general = public_users;
