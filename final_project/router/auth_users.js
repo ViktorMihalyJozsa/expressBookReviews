@@ -1,4 +1,3 @@
-
 const express = require('express');
 const jwt = require('jsonwebtoken');
 
@@ -11,13 +10,13 @@ const JWT_SECRET = 'bookshop_secret_key';
 let users = [];
 
 
-// Felhasználónév ellenőrzése
+// Username check
 const isValid = (username) => {
     return users.some(user => user.username === username);
 };
 
 
-// Felhasználónév és jelszó ellenőrzése
+// Username and password verification
 const authenticatedUser = (username, password) => {
     return users.some(user =>
         user.username === username &&
@@ -26,7 +25,7 @@ const authenticatedUser = (username, password) => {
 };
 
 
-// 7. FELADAT: Bejelentkezés
+// TASK 7: Login
 regd_users.post('/login', (req, res) => {
     const { username, password } = req.body;
 
@@ -60,7 +59,7 @@ regd_users.post('/login', (req, res) => {
 });
 
 
-// 8. FELADAT: Értékelés hozzáadása vagy módosítása
+// TASK 8: Adding or modifying a rating
 regd_users.put('/auth/review/:isbn', (req, res) => {
     const isbn = req.params.isbn;
     const review = req.body.review;
@@ -94,7 +93,7 @@ regd_users.put('/auth/review/:isbn', (req, res) => {
 });
 
 
-// 9. FELADAT: Saját értékelés törlése
+// TASK 9: Deleting your own review
 regd_users.delete('/auth/review/:isbn', (req, res) => {
     const isbn = req.params.isbn;
 
@@ -133,4 +132,3 @@ regd_users.delete('/auth/review/:isbn', (req, res) => {
 module.exports.authenticated = regd_users;
 module.exports.isValid = isValid;
 module.exports.users = users;
-
