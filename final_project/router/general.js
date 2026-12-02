@@ -105,9 +105,14 @@ public_users.get('/review/:isbn', (req, res) => {
         });
     }
 
+    if (Object.keys(books[isbn].reviews).length === 0) {
+        return res.status(200).json({
+            message: 'No reviews found for this book.'
+        });
+    }
+
     return res.status(200).json(books[isbn].reviews);
 });
-
 
 
 const axios = require('axios');
