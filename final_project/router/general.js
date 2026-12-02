@@ -5,35 +5,6 @@ let users = require('./auth_users.js').users;
 
 const public_users = express.Router();
 
-// TASK 6: Registering a new user
-public_users.post('/register', (req, res) => {
-    const { username, password } = req.body;
-
-    if (!username || !password ||
-        typeof username !== 'string' ||
-        typeof password !== 'string' ||
-        !username.trim() || !password.trim()) {
-        return res.status(400).json({
-            message: 'Username and password are required'
-        });
-    }
-
-    if (isValid(username)) {
-        return res.status(409).json({
-            message: 'User already exists'
-        });
-    }
-
-    users.push({
-        username: username.trim(),
-        password: password
-    });
-
-    return res.status(201).json({
-        message: 'User successfully registered'
-    });
-});
-
 
 // TASK 1: Retrieve all books
 public_users.get('/', (req, res) => {
@@ -115,9 +86,40 @@ public_users.get('/review/:isbn', (req, res) => {
 });
 
 
+// TASK 6: Registering a new user
+public_users.post('/register', (req, res) => {
+    const { username, password } = req.body;
+
+    if (!username || !password ||
+        typeof username !== 'string' ||
+        typeof password !== 'string' ||
+        !username.trim() || !password.trim()) {
+        return res.status(400).json({
+            message: 'Username and password are required'
+        });
+    }
+
+    if (isValid(username)) {
+        return res.status(409).json({
+            message: 'User already exists'
+        });
+    }
+
+    users.push({
+        username: username.trim(),
+        password: password
+    });
+
+    return res.status(201).json({
+        message: 'User successfully registered'
+    });
+});
+
+
 const axios = require('axios');
 
 const API_BASE_URL = 'http://localhost:5000';
+
 
 // TASK 10: Get all books using Promise
 function getAllBooks() {
@@ -131,6 +133,7 @@ function getAllBooks() {
         });
 }
 
+
 // TASK 11: Get book by ISBN using async/await
 async function getBookByISBN(isbn) {
     try {
@@ -143,6 +146,7 @@ async function getBookByISBN(isbn) {
         throw error;
     }
 }
+
 
 // TASK 12: Get books by Author using Promise
 function getBooksByAuthor(author) {
@@ -158,6 +162,7 @@ function getBooksByAuthor(author) {
         });
 }
 
+
 // TASK 13: Get books by Title using async/await
 async function getBooksByTitle(title) {
     try {
@@ -170,6 +175,7 @@ async function getBooksByTitle(title) {
         throw error;
     }
 }
+
 
 // Export Express router and Axios functions
 module.exports.general = public_users;
