@@ -1,0 +1,8 @@
+﻿TASK 5 – Get book review
+
+cURL command:
+curl.exe http://localhost:5000/review/1
+
+Output:
+StatusCode: 200 OK
+{"message":"No reviews found for this book."}

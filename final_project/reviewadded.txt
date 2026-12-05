@@ -1,0 +1,10 @@
+﻿TASK 8 – Revirw added
+
+JSON file create:
+[System.IO.File]::WriteAllText("$PWD\review.json", '{"review":"Excellent book - review added for Task 8."}', [System.Text.UTF8Encoding]::new($false))
+
+cURL command:
+curl.exe -X PUT "http://localhost:5000/customer/auth/review/1" -H "Content-Type: application/json" -H "Authorization: Bearer $token" --data-binary "@review.json"
+
+Output:
+{"message":"Review successfully added or updated","reviews":{"testuser6":"Excellent book - review added for Task 8."}}

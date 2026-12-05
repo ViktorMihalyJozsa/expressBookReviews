@@ -1,0 +1,7 @@
+﻿TASK 7 – Login
+
+cURL command:
+curl.exe --% -X POST http://localhost:5000/customer/login -H "Content-Type: application/json" -d "{\"username\":\"testuser6\",\"password\":\"testpass123\"}"
+
+Output:
+{"message":"User successfully logged in","accessToken":"[TOKEN REDACTED]"}
