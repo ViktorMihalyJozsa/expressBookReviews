@@ -1,7 +1,5 @@
-﻿TASK 10/14 - Github repo
-
 cURL command:
-curl.exe -L https://api.github.com/repos/ViktorMihalyJozsa/expressBookReviews
+curl -L https://api.github.com/repos/ViktorMihalyJozsa/expressBookReviews
 
 Output:
 {
@@ -73,7 +71,7 @@ Output:
   "deployments_url": "https://api.github.com/repos/ViktorMihalyJozsa/expressBookReviews/deployments",
   "created_at": "2026-11-26T16:53:04Z",
   "updated_at": "2026-11-26T19:03:55Z",
-  "pushed_at": "2026-12-02T12:13:37Z",
+  "pushed_at": "2026-12-05T06:25:12Z",
   "git_url": "git://github.com/ViktorMihalyJozsa/expressBookReviews.git",
   "ssh_url": "git@github.com:ViktorMihalyJozsa/expressBookReviews.git",
   "clone_url": "https://github.com/ViktorMihalyJozsa/expressBookReviews.git",
@@ -200,7 +198,7 @@ Output:
     "has_wiki": true,
     "has_pages": false,
     "has_discussions": false,
-    "forks_count": 14501,
+    "forks_count": 14513,
     "mirror_url": null,
     "archived": false,
     "disabled": false,
@@ -221,7 +219,7 @@ Output:
 
     ],
     "visibility": "public",
-    "forks": 14501,
+    "forks": 14513,
     "open_issues": 288,
     "watchers": 33,
     "default_branch": "main"
@@ -311,7 +309,7 @@ Output:
     "has_wiki": true,
     "has_pages": false,
     "has_discussions": false,
-    "forks_count": 14501,
+    "forks_count": 14513,
     "mirror_url": null,
     "archived": false,
     "disabled": false,
@@ -332,11 +330,11 @@ Output:
 
     ],
     "visibility": "public",
-    "forks": 14501,
+    "forks": 14513,
     "open_issues": 288,
     "watchers": 33,
     "default_branch": "main"
   },
-  "network_count": 14501,
+  "network_count": 14513,
   "subscribers_count": 0
 }
